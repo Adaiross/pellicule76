@@ -1,5 +1,5 @@
 // Garde l'appli utilisable sans connexion : réseau d'abord, copie locale sinon.
-const C='pellicule76-v2',FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const C='pellicule76-v3',FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('pellicule76-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith('http'))return;
